@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Specialist | Integrator</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/png" href="./logo.svg">
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        :root {
+            --neon-cyan: #308585;
+            --neon-purple: #8b00ff;
+            --neon-pink: #d43585;
+            --dark-bg: #0a0a0a;
+            --dark-card: #1a1a2e;
+            --dark-accent: #16213e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--dark-bg);
+            color: #ffffff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .orbitron {
+            font-family: 'Orbitron', monospace;
+        }
+
+        /* Particles Container */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(45deg, #0a0a0a, #1a1a2e, #16213e, #0a0a0a);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Glitch Effect */
+        .glitch {
+            position: relative;
+            display: inline-block;
+        }
+
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .glitch::before {
+            animation: glitch-1 0.5s infinite;
+            color: var(--neon-cyan);
+            z-index: -1;
+        }
+
+        .glitch::after {
+            animation: glitch-2 0.5s infinite;
+            color: var(--neon-pink);
+            z-index: -2;
+        }
+
+        @keyframes glitch-1 {
+
+            0%,
+            14%,
+            15%,
+            49%,
+            50%,
+            99%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            15%,
+            49% {
+                transform: translate(-2px, -1px);
+            }
+        }
+
+        @keyframes glitch-2 {
+
+            0%,
+            20%,
+            21%,
+            62%,
+            63%,
+            99%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            21%,
+            62% {
+                transform: translate(2px, 1px);
+            }
+        }
+
+        .neon-text {
+            color: #90268e;
+            text-shadow: 0 0 5px #de7dde, 0 0 10px #d982d3, 0 0 15px var(--neon-cyan), 0 0 20px var(--neon-cyan);
+            animation: neonPulse 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes neonPulse {
+            from {
+                text-shadow:
+                    0 0 5px var(--neon-cyan),
+                    0 0 10px var(--neon-cyan),
+                    0 0 15px var(--neon-cyan),
+                    0 0 20px var(--neon-cyan);
+            }
+
+            to {
+                text-shadow:
+                    0 0 2px var(--neon-cyan),
+                    0 0 5px var(--neon-cyan),
+                    0 0 8px var(--neon-cyan),
+                    0 0 12px var(--neon-cyan);
+            }
+        }
+
+        .neon-border {
+            border: 2px solid var(--neon-cyan);
+            box-shadow:
+                0 0 10px var(--neon-cyan),
+                inset 0 0 10px rgba(0, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .neon-border:hover {
+            box-shadow:
+                0 0 20px var(--neon-cyan),
+                inset 0 0 20px rgba(0, 255, 255, 0.2);
+            transform: scale(1.02);
+            transition: all 0.3s ease;
+        }
+
+        /* 3D Card Effects */
+        .card-3d {
+            perspective: 1000px;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+        }
+
+        .card-3d:hover {
+            transform: rotateY(10deg) rotateX(5deg);
+        }
+
+        .card-inner {
+            background: linear-gradient(135deg, var(--dark-card), var(--dark-accent));
+            border-radius: 15px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-inner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .card-3d:hover .card-inner::before {
+            left: 100%;
+        }
+
+        /* Morphing Shapes */
+        .morphing-shape {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(45deg, var(--neon-purple), var(--neon-pink));
+            border-radius: 50%;
+            animation: morph 4s ease-in-out infinite;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: -1;
+        }
+
+        @keyframes morph {
+
+            0%,
+            100% {
+                border-radius: 50%;
+                transform: rotate(0deg);
+            }
+
+            25% {
+                border-radius: 25% 75%;
+                transform: rotate(90deg);
+            }
+
+            50% {
+                border-radius: 75% 25%;
+                transform: rotate(180deg);
+            }
+
+            75% {
+                border-radius: 25% 75% 75% 25%;
+                transform: rotate(270deg);
+            }
+        }
+
+        /* Typing Animation */
+        .typing {
+            border-right: 2px solid var(--neon-cyan);
+            animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        @keyframes typing {
+            from {
+                width: 0;
+            }
+
+            to {
+                width: 100%;
+            }
+        }
+
+        @keyframes blink-caret {
+
+            from,
+            to {
+                border-color: transparent;
+            }
+
+            50% {
+                border-color: var(--neon-cyan);
+            }
+        }
+
+        /* Skill Progress Bars */
+        .skill-bar {
+            background: rgba(255, 255, 255, 0.1);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+            border-radius: 4px;
+            width: 0%;
+            animation: fillBar 2s ease-out forwards;
+            position: relative;
+        }
+
+        .skill-progress::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: shimmer 2s ease-out infinite;
+        }
+
+        @keyframes fillBar {
+            to {
+                width: var(--width);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                left: -100%;
+            }
+
+            100% {
+                left: 100%;
+            }
+        }
+
+        /* Floating Animation */
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Matrix Rain Effect */
+        .matrix-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Holographic Effect */
+        .holographic {
+            background: linear-gradient(45deg,
+                    rgba(0, 255, 255, 0.1),
+                    rgba(139, 0, 255, 0.1),
+                    rgba(255, 0, 128, 0.1),
+                    rgba(0, 255, 255, 0.1));
+            background-size: 300% 300%;
+            animation: holographicShift 3s ease infinite;
+        }
+
+        @keyframes holographicShift {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        /* Custom Buttons */
+        .cyber-button {
+            background: transparent;
+            border: 2px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-family: 'Orbitron', monospace;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .cyber-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+            transition: left 0.5s;
+            z-index: -1;
+        }
+
+        .cyber-button:hover::before {
+            left: 100%;
+        }
+
+        .cyber-button:hover {
+            color: var(--dark-bg);
+            background: var(--neon-cyan);
+            box-shadow: 0 0 20px var(--neon-cyan);
+            transform: translateY(-2px);
+        }
+
+        /* Fade In Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Stagger Animation Delays */
+        .fade-in:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .fade-in:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .fade-in:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .fade-in:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        .fade-in:nth-child(5) {
+            animation-delay: 0.5s;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .card-3d:hover {
+                transform: none;
+            }
+
+            .morphing-shape {
+                width: 60px;
+                height: 60px;
+            }
+        }
+
+        /* Print/PDF Styles */
+        @media print {
+            body {
+                background: white !important;
+                color: black !important;
+            }
+
+            .animated-bg,
+            #particles-js,
+            .matrix-rain {
+                display: none !important;
+            }
+
+            .neon-text {
+                color: #333 !important;
+                text-shadow: none !important;
+            }
+
+            .card-inner {
+                background: #f8f9fa !important;
+                border: 1px solid #dee2e6 !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="animated-bg"></div>
+    <div id="particles-js"></div>
+    <canvas class="matrix-rain"></canvas>
+
+    <div class="container mx-auto px-4 py-8 max-w-6xl relative z-10">
+        <header class="text-center mb-16 relative">
+            <div class="morphing-shape"></div>
+            <h1 class="text-6xl md:text-8xl font-black orbitron neon-text glitch mb-4 fade-in"
+                data-text="Інтегратор Ігор">
+                Інтегратор Ігор
+            </h1>
+            <div class="text-2xl md:text-3xl font-light mb-6 typing fade-in">
+                Technical Specialist | Integrator
+            </div>
+            <div class="flex justify-center space-x-6 mb-8 fade-in">
+                <div class="flex items-center space-x-2 text-lg">
+                    <i class="fas fa-envelope neon-text"></i>
+                    <span>techdepo111@gmail.com</span>
+                </div>
+                <div class="flex items-center space-x-2 text-lg">
+                    <i class="fas fa-map-marker-alt neon-text"></i>
+                    <span>Львів, Україна</span>
+                </div>
+            </div>
+            <div class="flex justify-center space-x-4 fade-in">
+                <a href="https://t.me/tech_depo"
+                    class="text-3xl neon-text hover:scale-110 transition-transform floating">
+                    <i class="fab fa-telegram"></i>
+                </a>
+            </div>
+        </header>
+
+        <section class="mb-16 fade-in">
+            <div class="card-3d neon-border holographic">
+                <div class="card-inner">
+                    <h2 class="text-4xl font-bold orbitron neon-text mb-6">
+                        <i class="fas fa-user-astronaut mr-4"></i>Про мене
+                    </h2>
+                    <p class="text-xl leading-relaxed mb-6">
+                        🚀 За спеціалізацією — FrontEnd розробник із глибоким розумінням сучасних вебтехнологій. Перший
+                        комерційний досвід понад рік, пов’язаний із роботою на фреймворку <strong>Angular</strong>, та
+                        згодом, змінивши напрямок діяльності, розпочав понад трьохрічну кар’єру у сфері технічної
+                        підтримки на посаді <strong>Integrator (Technical Support)</strong>, де займався впровадженням
+                        рішень, інтеграцією сервісів та технічним супроводом проєктів.
+                    </p>
+
+                    <p class="text-xl leading-relaxed mb-6">
+                        💡 Моя спеціалізація в галузі <strong>криптовалют</strong>, <strong>гемблінгу</strong> та
+                        <strong>нутри</strong>, де я успішно поєдную технічні знання з глибоким розумінням
+                        бізнес-процесів. Професійно працюю з трекером <strong>Keitaro</strong>, різноманітними
+                        <strong>CRM-системами</strong>, здійснюю інтеграцію API, налаштовую аналітику та автоматизую
+                        робочі процеси для досягнення максимальної ефективності. Робота спрямована на створення
+                        надійних, масштабованих і стабільних рішень, що дозволяють проєктам функціонувати без перебоїв
+                        та з надійністю і відповідальністю ставлюсь до всіх етапів виконання роботи.
+                    </p>
+
+                    <p class="text-xl leading-relaxed mb-6">
+                        🔥 Моє завдання — не лише виконувати технічні задачі, а й покращувати процеси, знижувати ризики
+                        та допомагати команді досягати цілей.
+                    </p>
+
+                    <div class="flex flex-wrap gap-4">
+                        <span
+                            class="bg-gradient-to-r from-purple-500 to-pink-500 px-4 py-2 rounded-full text-sm font-semibold">
+                            🔥 Technical Specialist
+                        </span>
+                        <span
+                            class="bg-gradient-to-r from-pink-500 to-cyan-500 px-4 py-2 rounded-full text-sm font-semibold">
+                            ⚡ Integrator
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- <section class="mb-16 fade-in">
+            <div class="card-3d neon-border holographic">
+                <div class="card-inner">
+                    <h2 class="text-4xl font-bold orbitron neon-text mb-8">
+                        <i class="fas fa-code mr-4"></i>Технічні навички
+                    </h2>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-2xl font-semibold mb-6 neon-text">Frontend Technologies</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="font-semibold">React.js / Next.js</span>
+                                        <span class="neon-text">95%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress" style="--width: 95%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="font-semibold">Vue.js / Nuxt.js</span>
+                                        <span class="neon-text">90%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress" style="--width: 90%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="font-semibold">TypeScript</span>
+                                        <span class="neon-text">92%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress" style="--width: 92%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="font-semibold">Three.js / WebGL</span>
+                                        <span class="neon-text">85%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress" style="--width: 85%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-semibold mb-6 neon-text">Backend & DevOps</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="font-semibold">Node.js / Express</span>
+                                        <span class="neon-text">93%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress" style="--width: 93%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="font-semibold">Python / Django</span>
+                                        <span class="neon-text">88%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress" style="--width: 88%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="font-semibold">Docker / Kubernetes</span>
+                                        <span class="neon-text">90%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress" style="--width: 90%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="font-semibold">AWS / Azure</span>
+                                        <span class="neon-text">87%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress" style="--width: 87%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section> -->
+
+        <section class="mb-16 fade-in">
+            <div class="card-3d neon-border holographic">
+                <div class="card-inner">
+                    <h2 class="text-4xl font-bold orbitron neon-text mb-8">
+                        <i class="fas fa-rocket mr-4"></i>Досвід роботи
+                    </h2>
+                    <div class="space-y-8">
+
+                        <div class="border-l-4 border-pink-400 pl-6 relative">
+                            <div class="absolute -left-3 top-0 w-6 h-6 bg-pink-400 rounded-full"></div>
+                            <h3 class="text-2xl font-bold neon-text">Integrator(досвід та ключові скіли)</h3>
+                            <p class="text-lg text-gray-300 mb-2">Crypto (2+ роки) | Gambling (0,5 року) | Nutra (1+
+                                рік)</p>
+                            <p class="text-gray-300 mb-4">
+                                ✨ Експерт з управління CRM-системами та трекером Keitaro
+                                <br>🎨 Розробка, парсинг, модифікація та розгортання лендингів та прілендів
+                                <br>⚡ Купівля та перепаркування доменів, налаштування редиректів та контроль
+                                використання
+                                <br>🎰 Налаштування різних видів хостингів, контроль та паркування white-page
+                                <br>♥️ Розробка white-page сторінок різними способами (конструктори(Nicepage, Тильда),
+                                АІ-генератори(Genspark, Gemini), переробка спаршених лендингів, ручна верстка)
+                                <br>📱 Моніторинг сервісів та усунення неполадок, інтеграція API для обміну даними
+                                <br>💡 Робота з клоакінг сервісами(ADS_Pect, Paladium), їх інтеграція з трекером,
+                                налаштування клоакінгу в самому трекері
+                                <br>🎲 Конфігурація партнерських програм та товарних вітрин (+вітринний допродаж на
+                                thank сторінці)
+                                <br>🃏 Налаштування postback та оптимізація трекінгу конверсій
+                                <br>💰 Написання скриптів та реалізація рішень для полекшення та автоматизації роботи
+                            </p>
+                            <style>
+                                .tech-tags {
+                                    display: flex;
+                                    flex-wrap: wrap;
+                                    gap: 8px;
+                                }
+
+                                .tech-tag {
+                                    padding: 4px 12px;
+                                    border-radius: 6px;
+                                    font-size: 14px;
+                                    font-weight: 500;
+                                    color: white;
+                                    box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+                                }
+                            </style>
+
+                            <div class="tech-tags">
+                                <span class="tech-tag" style="background-color: #007BFF;">Namecheap</span>
+                                <span class="tech-tag" style="background-color: #28A745;">Keitaro</span>
+                                <span class="tech-tag" style="background-color: #DC3545;">is*hosting</span>
+                                <span class="tech-tag" style="background-color: #FFC107; color: #000;">Hostinger</span>
+                                <span class="tech-tag" style="background-color: #6F42C1;">GoDaddy</span>
+                                <span class="tech-tag" style="background-color: #E83E8C;">Paladium</span>
+                                <span class="tech-tag" style="background-color: #6610F2;">AdsPect</span>
+                                <span class="tech-tag" style="background-color: #17A2B8;">Cloudflare</span>
+                                <span class="tech-tag" style="background-color: #FD7E14;">HTML5</span>
+                                <span class="tech-tag" style="background-color: #20C997;">CSS3</span>
+                                <span class="tech-tag" style="background-color: #FF5733;">JS</span>
+                                <span class="tech-tag" style="background-color: #B22222;">PHP</span>
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- <section class="mb-16 fade-in">
+            <div class="card-3d neon-border holographic">
+                <div class="card-inner">
+                    <h2 class="text-4xl font-bold orbitron neon-text mb-8">
+                        <i class="fas fa-project-diagram mr-4"></i>Ключові проєкти
+                    </h2>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div
+                            class="bg-gradient-to-br from-cyan-900 to-blue-900 p-6 rounded-lg neon-border hover:scale-105 transition-transform">
+                            <h3 class="text-2xl font-bold neon-text mb-4">🚀 AI-Powered Analytics Platform</h3>
+                            <p class="text-gray-300 mb-4">
+                                Революційна платформа для аналізу даних з використанням машинного навчання.
+                                Обробляє 10M+ записів на день з real-time візуалізацією.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-cyan-500 px-2 py-1 rounded text-xs">React</span>
+                                <span class="bg-purple-500 px-2 py-1 rounded text-xs">Python</span>
+                                <span class="bg-green-500 px-2 py-1 rounded text-xs">TensorFlow</span>
+                                <span class="bg-blue-500 px-2 py-1 rounded text-xs">Docker</span>
+                            </div>
+                            <button class="cyber-button">View Project</button>
+                        </div>
+
+                        <div
+                            class="bg-gradient-to-br from-purple-900 to-pink-900 p-6 rounded-lg neon-border hover:scale-105 transition-transform">
+                            <h3 class="text-2xl font-bold neon-text mb-4">💎 Blockchain Trading Platform</h3>
+                            <p class="text-gray-300 mb-4">
+                                Децентралізована торгова платформа з підтримкою смарт-контрактів.
+                                Безпечні транзакції з мультисигнатурним захистом.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-yellow-500 px-2 py-1 rounded text-xs">Web3.js</span>
+                                <span class="bg-gray-500 px-2 py-1 rounded text-xs">Solidity</span>
+                                <span class="bg-blue-500 px-2 py-1 rounded text-xs">Next.js</span>
+                                <span class="bg-red-500 px-2 py-1 rounded text-xs">Redis</span>
+                            </div>
+                            <button class="cyber-button">View Project</button>
+                        </div>
+
+                        <div
+                            class="bg-gradient-to-br from-green-900 to-teal-900 p-6 rounded-lg neon-border hover:scale-105 transition-transform">
+                            <h3 class="text-2xl font-bold neon-text mb-4">🌐 IoT Monitoring System</h3>
+                            <p class="text-gray-300 mb-4">
+                                Система моніторингу IoT пристроїв з real-time алертами.
+                                Підтримує 1000+ датчиків одночасно.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-orange-500 px-2 py-1 rounded text-xs">Node.js</span>
+                                <span class="bg-green-500 px-2 py-1 rounded text-xs">Socket.io</span>
+                                <span class="bg-purple-500 px-2 py-1 rounded text-xs">InfluxDB</span>
+                                <span class="bg-blue-500 px-2 py-1 rounded text-xs">Grafana</span>
+                            </div>
+                            <button class="cyber-button">View Project</button>
+                        </div>
+
+                        <div
+                            class="bg-gradient-to-br from-red-900 to-orange-900 p-6 rounded-lg neon-border hover:scale-105 transition-transform">
+                            <h3 class="text-2xl font-bold neon-text mb-4">🎮 Real-time Gaming Platform</h3>
+                            <p class="text-gray-300 mb-4">
+                                Мультиплеєрна ігрова платформа з підтримкою 10K+ одночасних гравців.
+                                Низька затримка та anti-cheat система.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-cyan-500 px-2 py-1 rounded text-xs">Three.js</span>
+                                <span class="bg-green-500 px-2 py-1 rounded text-xs">WebRTC</span>
+                                <span class="bg-purple-500 px-2 py-1 rounded text-xs">MongoDB</span>
+                                <span class="bg-yellow-500 px-2 py-1 rounded text-xs">AWS</span>
+                            </div>
+                            <button class="cyber-button">View Project</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section> -->
+
+        <section class="mb-16 fade-in">
+            <div class="card-3d neon-border holographic">
+                <div class="card-inner">
+                    <h2 class="text-4xl font-bold orbitron neon-text mb-8">
+                        <i class="fas fa-graduation-cap mr-4"></i>Освіта
+                    </h2>
+                    <div class="grid md:grid-cols-1 gap-8">
+                        <div>
+                            <!-- <h3 class="text-2xl font-bold neon-text mb-4">🎓 Освіта</h3> -->
+                            <div class="space-y-4">
+                                <div class="bg-gradient-to-r from-blue-900 to-purple-900 p-4 rounded-lg">
+                                    <h4 class="text-xl font-semibold">Бакалавр за спеціальністю Програмна Інженерія</h4>
+                                    <p class="text-gray-300">Коледж електронних приладів та Івано-Франківський
+                                        національний технічний університет нафти і газу</p>
+                                    <p class="text-sm text-gray-400">2014 - 2019</p>
+                                </div>
+                                <div class="bg-gradient-to-r from-red-900 to-purple-900 p-4 rounded-lg">
+                                    <h4 class="text-xl font-semibold">Магіст за спеціальністю Програмна Інженерія</h4>
+                                    <p class="text-gray-300">Національний університет "Львівська політехніка"</p>
+                                    <p class="text-sm text-gray-400">2019 - 2021</p>
+                                </div>
+                                <div class="bg-gradient-to-r from-green-900 to-teal-900 p-4 rounded-lg">
+                                    <h4 class="text-xl font-semibold">Магіст за спеціальністю Автоматизація комп'ютерних
+                                        систем та мереж</h4>
+                                    <p class="text-gray-300">Національний університет "Львівська політехніка"</p>
+                                    <p class="text-sm text-gray-400">2021 - 2023</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- <div>
+                            <h3 class="text-2xl font-bold neon-text mb-4">🏆 Сертифікати</h3>
+                            <div class="space-y-3">
+                                <div class="flex items-center space-x-3">
+                                    <i class="fab fa-aws text-orange-400 text-xl"></i>
+                                    <span>AWS Solutions Architect Professional</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <i class="fab fa-google text-blue-400 text-xl"></i>
+                                    <span>Google Cloud Professional Developer</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <i class="fab fa-microsoft text-cyan-400 text-xl"></i>
+                                    <span>Azure DevOps Engineer Expert</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <i class="fas fa-shield-alt text-green-400 text-xl"></i>
+                                    <span>Certified Ethical Hacker (CEH)</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <i class="fab fa-docker text-blue-500 text-xl"></i>
+                                    <span>Docker Certified Associate</span>
+                                </div>
+                            </div>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="mb-20 fade-in">
+            <div class="card-3d neon-border holographic p-8">
+                <div class="card-inner">
+                    <h2 class="text-4xl font-bold orbitron neon-text mb-10 text-center">
+                        <i class="fas fa-satellite-dish mr-4"></i>Зв'яжіться зі мною
+                    </h2>
+
+                    <div class="grid md:grid-cols-2 gap-10 items-center">
+
+                        <div>
+                            <h3 class="text-2xl font-bold neon-text mb-6">Контактна інформація</h3>
+                            <div class="space-y-5">
+
+                                <div class="flex items-center space-x-4">
+                                    <div
+                                        class="w-12 h-12 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full flex items-center justify-center shadow-lg shadow-cyan-500/50">
+                                        <i class="fas fa-envelope text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold">Email</p>
+                                        <p class="text-gray-300">techdepo111@gmail.com</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center space-x-4">
+                                    <div
+                                        class="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center shadow-lg shadow-pink-500/50">
+                                        <i class="fab fa-telegram text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold">Telegram</p>
+                                        <p class="text-gray-300">@tech_depo</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-center">
+                            <img src="./me.png" alt="Моє фото"
+                                class="mx-auto rounded-xl border-2 border-cyan-500 shadow-lg shadow-cyan-500/30 hover:scale-105 transition-transform duration-300"
+                                style="max-width: 200px;">
+                            <p class="mt-6 text-gray-300 leading-relaxed">
+                                Дякую, що ознайомилися з профілем! Завжди відкритий до нових викликів та готовий
+                                приєднатися до цікавих проєктів, де мої знання та досвід зможуть принести реальну
+                                користь.
+                            </p>
+                            <a href="https://t.me/tech_depo">
+                                <button type="button" class="cyber-button w-full mt-6">
+                                    <i class="fas fa-paper-plane mr-2"></i>Написати в Telegram
+                                </button>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="mt-12 text-center border-t border-cyan-500 pt-6">
+                        <p class="text-gray-400 text-sm">
+                            &copy; 2025 Ігор — FrontEnd Developer & Technical Support Specialist
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: '#00ffff' },
+                shape: { type: 'circle' },
+                opacity: { value: 0.5, random: false },
+                size: { value: 3, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: '#00ffff',
+                    opacity: 0.4,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: 'none',
+                    random: false,
+                    straight: false,
+                    out_mode: 'out',
+                    bounce: false
+                }
+            },
+            interactivity: {
+                detect_on: 'canvas',
+                events: {
+                    onhover: { enable: true, mode: 'repulse' },
+                    onclick: { enable: true, mode: 'push' },
+                    resize: true
+                },
+                modes: {
+                    grab: { distance: 400, line_linked: { opacity: 1 } },
+                    bubble: { distance: 400, size: 40, duration: 2, opacity: 8, speed: 3 },
+                    repulse: { distance: 200, duration: 0.4 },
+                    push: { particles_nb: 4 },
+                    remove: { particles_nb: 2 }
+                }
+            },
+            retina_detect: true
+        });
+
+        const canvas = document.querySelector('.matrix-rain');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const matrix = "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#$%^&*()*&^%+-/~{[|`]}";
+        const matrixArray = matrix.split("");
+
+        const fontSize = 10;
+        const columns = canvas.width / fontSize;
+
+        const drops = [];
+        for (let x = 0; x < columns; x++) {
+            drops[x] = 1;
+        }
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.04)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#2c6e6e';
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = matrixArray[Math.floor(Math.random() * matrixArray.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        setInterval(drawMatrix, 35);
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.timeline()
+            .from('.glitch', { duration: 1, opacity: 0, y: -50, ease: 'power2.out' })
+            .from('.typing', { duration: 1, opacity: 0, x: -100, ease: 'power2.out' }, '-=0.5')
+            .from('.floating', { duration: 1, opacity: 0, scale: 0, stagger: 0.1, ease: 'back.out(1.7)' }, '-=0.5');
+
+        gsap.utils.toArray('.fade-in').forEach((element, i) => {
+            gsap.fromTo(element,
+                { opacity: 0, y: 50 },
+                {
+                    opacity: 1,
+                    y: 0,
+                    duration: 1,
+                    ease: 'power2.out',
+                    scrollTrigger: {
+                        trigger: element,
+                        start: 'top 80%',
+                        end: 'bottom 20%',
+                        toggleActions: 'play none none reverse'
+                    }
+                }
+            );
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            const cards = document.querySelectorAll('.card-3d');
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+
+                if (x >= 0 && x <= rect.width && y >= 0 && y <= rect.height) {
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.05, 1.05, 1.05)`;
+                } else {
+                    card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+                }
+            });
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const skillObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const skillBars = entry.target.querySelectorAll('.skill-progress');
+                    skillBars.forEach(bar => {
+                        bar.style.animationPlayState = 'running';
+                    });
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.skill-bar').forEach(section => {
+            skillObserver.observe(section.closest('section'));
+        });
+
+        document.querySelector('form').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const button = this.querySelector('button');
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Відправляється...';
+            button.disabled = true;
+
+            setTimeout(() => {
+                button.innerHTML = '<i class="fas fa-check mr-2"></i>Відправлено!';
+                button.style.backgroundColor = '#10b981';
+                button.style.borderColor = '#10b981';
+
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.disabled = false;
+                    button.style.backgroundColor = '';
+                    button.style.borderColor = '';
+                    this.reset();
+                }, 2000);
+            }, 1500);
+        });
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        window.addEventListener('load', () => {
+            gsap.to('.fade-in', {
+                duration: 0.8,
+                opacity: 1,
+                y: 0,
+                stagger: 0.1,
+                ease: 'power2.out'
+            });
+        });
+    </script>
+</body>
+
+</html>
